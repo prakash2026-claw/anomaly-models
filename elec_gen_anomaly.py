@@ -33,7 +33,11 @@ with st.expander("View Sample Unseen Data"):
 # st.write("Fill out the client realted details below to check the Electrical Generators Anomaly  prediction.")
 
 
-sample_df = elec_gen_sample_train
+# 1. Let user choose between Train or Test sample
+dataset_choice = st.radio("Choose dataset:", ["Train", "Test"], horizontal=True)
+sample_df = elec_gen_sample_train if dataset_choice == "Train" else elec_gen_sample_test
+
+# sample_df = elec_gen_sample_train  #for only train case. for both cases see above.
 
 # 2. Let the user pick a row index
 selected_idx = st.selectbox("Select a row to predict:", sample_df.index)

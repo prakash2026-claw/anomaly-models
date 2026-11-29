@@ -79,18 +79,18 @@ if submit_button:
         st.info("Few useful plots: cluster and tsne are interactive plots.")
         # st.image("elec_gen_umap.png")
         # 2. Read and display the HTML in Streamlit
-        # with open('elec_gen_tsne.png', "r", encoding="utf-8") as f:
-        #     html_code = f.read()
+        with open('elec_gen_tsne.png', "r", encoding="utf-8") as f:
+            html_code = f.read()
         
-        # components.html(html_code, height=600, scrolling=True)
+        components.html(html_code, height=600, scrolling=True)
       
         # st.image("elec_gen_tsne.png")
 
         # 2. Read and display the HTML in Streamlit
-        with open('elec_gen_umap.png', "r", encoding="utf-8") as h:
-            html_code_h = h.read()
+        # with open('elec_gen_umap.png', "r", encoding="utf-8") as h:
+        #     html_code_h = h.read()
         
-        components.html(html_code_h, height=600, scrolling=True)  
+        # components.html(html_code_h, height=600, scrolling=True)  
         
 
       

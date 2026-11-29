@@ -43,24 +43,6 @@ sample_df = elec_gen_sample_train if dataset_choice == "Train" else elec_gen_sam
 selected_idx = st.selectbox("Select a row to predict:", sample_df.index)
 selected_row = sample_df.loc[selected_idx]
 
-# 3. Dynamically build the form with all columns from that row
-with st.form("prediction_form"):
-    # Submit button for the form
-    submit_button = st.form_submit_button("Predict")
-    
-    user_inputs = {}
-    
-    for col in sample_df.columns:
-        val = selected_row[col]
-        # Use number_input for numbers, text_input for text/Russian sentences
-        if pd.api.types.is_numeric_dtype(sample_df[col]):
-            user_inputs[col] = st.number_input(col, value=float(val))
-        else:
-            user_inputs[col] = st.text_input(col, value=str(val))    
-
-    # Submit button for the form
-    # submit_button = st.form_submit_button("Predict")
-
 # 3. Handle Prediction Logic upon form submission
 if submit_button:
     # Compile the form inputs into a dictionary matching your PyCaret model's features
@@ -100,4 +82,22 @@ if submit_button:
         # components.html(html_code_h, height=600, scrolling=True)  
         
 
-      
+
+# 3. Dynamically build the form with all columns from that row
+with st.form("prediction_form"):
+    # Submit button for the form
+    submit_button = st.form_submit_button("Predict")
+    
+    user_inputs = {}
+    
+    for col in sample_df.columns:
+        val = selected_row[col]
+        # Use number_input for numbers, text_input for text/Russian sentences
+        if pd.api.types.is_numeric_dtype(sample_df[col]):
+            user_inputs[col] = st.number_input(col, value=float(val))
+        else:
+            user_inputs[col] = st.text_input(col, value=str(val))    
+
+    # Submit button for the form
+    # submit_button = st.form_submit_button("Predict")
+

@@ -88,7 +88,7 @@ if submit_button:
         st.metric(label="Electrical Generators Anomaly  Result", value=f"Anomaly Score predicted : {prediction_label}")
         # st.metric(label="Risk Status Result", value=f"Class: {prediction_label}")
         # st.metric(label="Prediction Confidence Scores", value=f"Class 0 Score:{prediction_score_0}, Class 1 Score:{prediction_score_1}")
-        st.info("Few useful plots: cluster and tsne are interactive plots.")
+        st.info("3D interactive plot:")
         # st.image("elec_gen_umap.png")
         # 2. Read and display the HTML in Streamlit
         with open('elec_gen_tsne.png', "r", encoding="utf-8") as f:

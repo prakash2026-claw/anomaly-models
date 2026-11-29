@@ -43,6 +43,9 @@ sample_df = elec_gen_sample_train if dataset_choice == "Train" else elec_gen_sam
 selected_idx = st.selectbox("Select a row to predict:", sample_df.index)
 selected_row = sample_df.loc[selected_idx]
 
+# Submit button for the form
+submit_button = st.form_submit_button("Predict")
+
 # 3. Handle Prediction Logic upon form submission
 if submit_button:
     # Compile the form inputs into a dictionary matching your PyCaret model's features
@@ -86,7 +89,7 @@ if submit_button:
 # 3. Dynamically build the form with all columns from that row
 with st.form("prediction_form"):
     # Submit button for the form
-    submit_button = st.form_submit_button("Predict")
+    # submit_button = st.form_submit_button("Predict")
     
     user_inputs = {}
     

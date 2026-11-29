@@ -45,6 +45,9 @@ selected_row = sample_df.loc[selected_idx]
 
 # 3. Dynamically build the form with all columns from that row
 with st.form("prediction_form"):
+    # Submit button for the form
+    submit_button = st.form_submit_button("Predict")
+    
     user_inputs = {}
     
     for col in sample_df.columns:
@@ -56,7 +59,7 @@ with st.form("prediction_form"):
             user_inputs[col] = st.text_input(col, value=str(val))    
 
     # Submit button for the form
-    submit_button = st.form_submit_button("Predict")
+    # submit_button = st.form_submit_button("Predict")
 
 # 3. Handle Prediction Logic upon form submission
 if submit_button:

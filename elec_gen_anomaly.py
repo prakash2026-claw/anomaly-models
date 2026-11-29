@@ -67,7 +67,7 @@ if submit_button:
         predictions = predict_model(model, data=df)  #anomaly only
         # predictions = predict_model(model, data=df,round=2,raw_score=True)
         # predictions = predict_model(model, data=df,round=2)
-        prediction_label = predictions["Cluster"].iloc[0]
+        prediction_label = predictions["Anomaly_Score"].iloc[0]
         # prediction_score_1 = predictions["prediction_score_1"].iloc[0]
         # prediction_score_0 = predictions["prediction_score_0"].iloc[0]
         

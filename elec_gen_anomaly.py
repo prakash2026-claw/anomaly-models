@@ -4,7 +4,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 # Set page configurations
-st.set_page_config(page_title="Electrical Generators Anomaly  Predictor", layout="centered")
+st.set_page_config(page_title="Electrical Generators Anomaly  Predictor", layout="wide")
 
 # 1. Load the trained PyCaret model (cached so it only loads once)
 @st.cache_resource
@@ -43,27 +43,35 @@ sample_df = elec_gen_sample_train if dataset_choice == "Train" else elec_gen_sam
 selected_idx = st.selectbox("Select a row to predict:", sample_df.index)
 selected_row = sample_df.loc[selected_idx]
 
-# 1. Reserve a spot ABOVE the form
-result_box = st.empty()
+left_col, right_col = st.columns([2, 1])
 
-# 3. Dynamically build the form with all columns from that row
-with st.form("prediction_form"):
+with left_col:
+    # 1. Reserve a spot ABOVE the form
+    result_box = st.empty()
 
-    # Submit button for the form
-    submit_button = st.form_submit_button("Predict")
+with right_col:
+    # 3. Dynamically build the form with all columns from that row
+    with st.form("prediction_form"):
     
-    user_inputs = {}
+        # Submit button for the form
+        submit_button = st.form_submit_button("Predict")
+        st.write("Selected data is ...",dataset_choice,", row is...",selected_idx)
+        
+        user_inputs = {}
+        
+        for col in sample_df.columns:
+            val = selected_row[col]
+            is_null = pd.isna(val)
+            
+            if pd.api.types.is_integer_dtype(sample_df[col]):
+                user_inputs[col] = st.number_input(col, value=None if is_null else int(val), step=1)
+            elif pd.api.types.is_float_dtype(sample_df[col]):
+                user_inputs[col] = st.number_input(col, value=None if is_null else float(val), step=0.01)
+            else:
+                user_inputs[col] = st.text_input(col, value="" if is_null else str(val)) 
     
-    for col in sample_df.columns:
-        val = selected_row[col]
-        # Use number_input for numbers, text_input for text/Russian sentences
-        if pd.api.types.is_numeric_dtype(sample_df[col]):
-            user_inputs[col] = st.number_input(col, value=float(val))
-        else:
-            user_inputs[col] = st.text_input(col, value=str(val))    
-
-    # # Submit button for the form  #this button moved to top of form.
-    # submit_button = st.form_submit_button("Predict")
+        # # Submit button for the form  #this button moved to top of form.
+        # submit_button = st.form_submit_button("Predict")
 
 # 3. Handle Prediction Logic upon form submission
 if submit_button:
